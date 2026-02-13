@@ -1,0 +1,1599 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>멘토즈테이블 구연근선생님의 학생부 컨설팅</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --max: 980px;
+      --radius: 20px;
+      --shadow: 0 4px 24px rgba(0,0,0,.06);
+      --shadow-lg: 0 16px 48px rgba(0,0,0,.10);
+      --ink: #0f0f12;
+      --ink-light: #3a3a44;
+      --ink-muted: #6b6b78;
+      --surface: #ffffff;
+      --bg: #f5f4f1;
+      --accent: #1a3ce0;
+      --accent-soft: #e8ecff;
+      --accent-glow: rgba(26,60,224,.12);
+      --warm: #f8f6f2;
+      --gold: #c9a84c;
+      --gold-soft: #faf6eb;
+      --green: #1a8c5e;
+      --green-soft: #eaf7f0;
+      --coral: #e04b3a;
+      --coral-soft: #fdf0ee;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(165deg, #0f0f12 0%, #1a1a2e 40%, #16213e 100%);
+      color: #fff;
+      padding: 60px 0 50px;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -80px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(26,60,224,.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -40px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(201,168,76,.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero .wrap { position: relative; z-index: 1; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.12);
+      color: rgba(255,255,255,.85);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: .02em;
+      animation: fadeInDown .6s ease both;
+    }
+    .badge::before {
+      content: '';
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+    }
+
+    .hero h1 {
+      margin: 24px 0 0;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: clamp(28px, 4.5vw, 48px);
+      font-weight: 900;
+      line-height: 1.3;
+      letter-spacing: -0.03em;
+      animation: fadeInUp .7s ease .1s both;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--gold), #e8d28a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      margin: 18px 0 0;
+      font-size: 16px;
+      line-height: 1.75;
+      color: rgba(255,255,255,.7);
+      max-width: 580px;
+      animation: fadeInUp .7s ease .2s both;
+    }
+    .hero-sub b { color: rgba(255,255,255,.95); font-weight: 700; }
+
+    .ctaRow {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+      animation: fadeInUp .7s ease .3s both;
+    }
+    .btn {
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(255,255,255,.15);
+      background: rgba(255,255,255,.06);
+      color: #fff;
+      backdrop-filter: blur(4px);
+      transition: all .2s ease;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), #3b5cff);
+      border-color: transparent;
+      box-shadow: 0 4px 20px rgba(26,60,224,.3);
+    }
+    .btn.primary:hover { box-shadow: 0 8px 32px rgba(26,60,224,.4); }
+
+    /* ─── TRUST STATS BAR ─── */
+    .trust-bar {
+      background: var(--surface);
+      border-bottom: 1px solid #eee;
+      padding: 28px 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      text-align: center;
+    }
+    .stat-item {
+      padding: 8px;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 3.5vw, 40px);
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .stat-label {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .stat-item:not(:last-child) {
+      border-right: 1px solid #eee;
+    }
+    @media (max-width: 600px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(2) { border-right: none; }
+      .stat-item:nth-child(1), .stat-item:nth-child(2) { border-bottom: 1px solid #eee; padding-bottom: 16px; }
+      .stat-item:nth-child(3), .stat-item:nth-child(4) { padding-top: 16px; }
+    }
+
+    /* ─── SECTIONS ─── */
+    .section {
+      padding: 48px 0;
+    }
+    .section + .section {
+      border-top: 1px solid #e6e4df;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section-badge.blue { background: var(--accent-soft); color: var(--accent); }
+    .section-badge.gold { background: var(--gold-soft); color: #9a7b2e; }
+    .section-badge.green { background: var(--green-soft); color: var(--green); }
+    .section-badge.coral { background: var(--coral-soft); color: var(--coral); }
+
+    .section h2 {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+    .section-desc {
+      color: var(--ink-muted);
+      font-size: 15px;
+      margin-bottom: 28px;
+      max-width: 600px;
+    }
+
+    /* ─── 3-STEP PROCESS ─── */
+    .process-grid {
+      display: grid;
+      gap: 16px;
+    }
+    @media (min-width: 760px) {
+      .process-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .process-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .process-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+    .process-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+    }
+    .process-card:nth-child(1)::before { background: linear-gradient(90deg, var(--accent), #6b8cff); }
+    .process-card:nth-child(2)::before { background: linear-gradient(90deg, var(--gold), #e8d28a); }
+    .process-card:nth-child(3)::before { background: linear-gradient(90deg, var(--green), #4bc98a); }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px; height: 36px;
+      border-radius: 12px;
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 16px;
+      margin-bottom: 14px;
+    }
+    .process-card:nth-child(1) .step-num { background: var(--accent-soft); color: var(--accent); }
+    .process-card:nth-child(2) .step-num { background: var(--gold-soft); color: #9a7b2e; }
+    .process-card:nth-child(3) .step-num { background: var(--green-soft); color: var(--green); }
+
+    .process-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .process-card p {
+      font-size: 14px;
+      color: var(--ink-light);
+      line-height: 1.65;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: #f5f5f5;
+      color: var(--ink-light);
+    }
+
+    /* ─── GRADE TABS ─── */
+    .grade-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 4px;
+      box-shadow: inset 0 0 0 1px #e6e4df;
+      margin-bottom: 20px;
+    }
+    .grade-tab {
+      padding: 12px 8px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 15px;
+      border-radius: 11px;
+      cursor: pointer;
+      color: var(--ink-muted);
+      transition: all .2s ease;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+    }
+    .grade-tab:hover { color: var(--ink); background: #f5f5f5; }
+    .grade-tab.active {
+      background: var(--ink);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,.15);
+    }
+    .grade-panel { display: none; }
+    .grade-panel.active { display: block; }
+    .grade-headline {
+      background: linear-gradient(135deg, #16213e, #1a1a2e);
+      border-radius: var(--radius) var(--radius) 0 0;
+      padding: 28px 28px 22px;
+      color: #fff;
+    }
+    .grade-headline h3 {
+      font-size: clamp(18px, 2.5vw, 24px);
+      font-weight: 900;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+    .grade-headline p {
+      font-size: 14px;
+      color: rgba(255,255,255,.65);
+      line-height: 1.65;
+    }
+    .grade-body {
+      background: var(--surface);
+      border-radius: 0 0 var(--radius) var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+    .grade-columns {
+      display: grid;
+      gap: 28px;
+    }
+    @media (min-width: 640px) {
+      .grade-columns { grid-template-columns: 1fr 1fr; }
+    }
+    .grade-col-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+    .grade-col-title .icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .grade-col-title .icon.warn { background: #fff3e0; color: #e65100; }
+    .grade-col-title .icon.check { background: var(--green-soft); color: var(--green); }
+    .grade-mistakes {
+      list-style: none;
+      counter-reset: mistake;
+    }
+    .grade-mistakes li {
+      counter-increment: mistake;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      font-size: 14px;
+      color: var(--ink-light);
+      line-height: 1.55;
+      border-bottom: 1px solid #f3f3f3;
+    }
+    .grade-mistakes li:last-child { border-bottom: none; }
+    .grade-mistakes li::before {
+      content: counter(mistake);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px; height: 24px;
+      border-radius: 8px;
+      background: #f5f5f5;
+      color: var(--ink-muted);
+      font-weight: 800;
+      font-size: 12px;
+      margin-top: 1px;
+    }
+    .grade-consulting {
+      list-style: none;
+    }
+    .grade-consulting li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      font-size: 14px;
+      color: var(--ink-light);
+      line-height: 1.55;
+      border-bottom: 1px solid #f3f3f3;
+    }
+    .grade-consulting li:last-child { border-bottom: none; }
+    .grade-consulting li .gc-icon {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px; height: 24px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      font-size: 12px;
+      margin-top: 1px;
+    }
+    .grade-callout {
+      margin-top: 24px;
+      padding: 20px 24px;
+      border-radius: 14px;
+      background: #fef8f0;
+      border-left: 4px solid #f0a050;
+    }
+    .grade-callout p {
+      font-size: 14px;
+      color: var(--ink-light);
+      line-height: 1.65;
+    }
+    .grade-callout .highlight {
+      display: block;
+      margin-top: 6px;
+      font-weight: 800;
+      color: var(--coral);
+      font-size: 15px;
+    }
+
+    /* ─── SELF-DIAGNOSIS ─── */
+    .diag-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .diag-header {
+      background: linear-gradient(135deg, #16213e, #1a1a2e);
+      color: #fff;
+      padding: 28px 28px 24px;
+    }
+    .diag-header h2 { color: #fff; margin-bottom: 4px; }
+    .diag-header p { color: rgba(255,255,255,.65); font-size: 14px; }
+    .diag-body { padding: 24px 28px 28px; }
+    .diag-list {
+      list-style: none;
+      counter-reset: diag;
+    }
+    .diag-list li {
+      counter-increment: diag;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 15px;
+      color: var(--ink-light);
+      line-height: 1.6;
+    }
+    .diag-list li:last-child { border-bottom: none; }
+    .diag-list li::before {
+      content: counter(diag, decimal-leading-zero);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px; height: 32px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 12px;
+      margin-top: 2px;
+    }
+    .diag-cta {
+      margin-top: 24px;
+      padding: 20px;
+      border-radius: 16px;
+      background: var(--coral-soft);
+      border: 1px solid rgba(224,75,58,.12);
+      text-align: center;
+    }
+    .diag-cta p {
+      font-size: 15px;
+      color: var(--coral);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .btn-page {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+    .btn-page:hover { transform: translateY(-2px); }
+    .btn-page.accent {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(26,60,224,.25);
+    }
+
+    /* ─── 5 DIFFERENTIATORS ─── */
+    .diff-grid {
+      display: grid;
+      gap: 12px;
+    }
+    .diff-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      transition: transform .2s ease;
+    }
+    .diff-item:hover { transform: translateX(4px); }
+    .diff-icon {
+      flex-shrink: 0;
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .diff-item:nth-child(1) .diff-icon { background: var(--accent-soft); }
+    .diff-item:nth-child(2) .diff-icon { background: var(--gold-soft); }
+    .diff-item:nth-child(3) .diff-icon { background: var(--green-soft); }
+    .diff-item:nth-child(4) .diff-icon { background: var(--coral-soft); }
+    .diff-item:nth-child(5) .diff-icon { background: #f0eaff; }
+    .diff-item h4 {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .diff-item p {
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    /* ─── FOLLOW-UP RESEARCH ─── */
+    .research-steps {
+      display: grid;
+      gap: 0;
+      position: relative;
+    }
+    .research-step {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 16px;
+      padding-bottom: 28px;
+    }
+    .research-step:last-child { padding-bottom: 0; }
+    .rs-line {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .rs-dot {
+      width: 48px; height: 48px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .research-step:nth-child(1) .rs-dot { background: var(--accent); }
+    .research-step:nth-child(2) .rs-dot { background: var(--gold); }
+    .research-step:nth-child(3) .rs-dot { background: var(--green); }
+    .research-step:nth-child(4) .rs-dot { background: var(--coral); }
+    .rs-connector {
+      flex: 1;
+      width: 2px;
+      background: #e6e4df;
+      margin-top: 8px;
+    }
+    .research-step:last-child .rs-connector { display: none; }
+    .rs-content {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+    }
+    .rs-content h4 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .rs-content p {
+      font-size: 14px;
+      color: var(--ink-light);
+      line-height: 1.65;
+    }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials-grid {
+      display: grid;
+      gap: 16px;
+    }
+    @media (min-width: 760px) {
+      .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .testi-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .testi-card::before {
+      content: '"';
+      position: absolute;
+      top: 16px; right: 24px;
+      font-family: 'Playfair Display', serif;
+      font-size: 64px;
+      line-height: 1;
+      color: var(--accent-soft);
+      pointer-events: none;
+    }
+    .testi-text {
+      font-size: 15px;
+      color: var(--ink-light);
+      line-height: 1.75;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+    .testi-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .testi-avatar {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #fff;
+    }
+    .testi-card:nth-child(1) .testi-avatar { background: var(--accent); }
+    .testi-card:nth-child(2) .testi-avatar { background: var(--green); }
+    .testi-card:nth-child(3) .testi-avatar { background: var(--gold); }
+    .testi-card:nth-child(4) .testi-avatar { background: var(--coral); }
+    .testi-info strong { font-size: 14px; display: block; }
+    .testi-info span { font-size: 12px; color: var(--ink-muted); }
+    .testi-result {
+      display: inline-flex;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-top: 8px;
+    }
+    .testi-card:nth-child(1) .testi-result { background: var(--accent-soft); color: var(--accent); }
+    .testi-card:nth-child(2) .testi-result { background: var(--green-soft); color: var(--green); }
+    .testi-card:nth-child(3) .testi-result { background: var(--gold-soft); color: #9a7b2e; }
+    .testi-card:nth-child(4) .testi-result { background: var(--coral-soft); color: var(--coral); }
+
+    /* ─── CREDENTIALS ─── */
+    .cred-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 20px;
+    }
+    @media (min-width: 760px) {
+      .cred-card { grid-template-columns: auto 1fr; gap: 32px; align-items: center; }
+    }
+    .cred-photo {
+      width: 120px; height: 120px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, var(--accent-soft), #d8e0ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      flex-shrink: 0;
+    }
+    .cred-info h3 {
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+    .cred-info .role {
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .cred-list {
+      display: grid;
+      gap: 8px;
+    }
+    .cred-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--ink-light);
+    }
+    .cred-item::before {
+      content: '✓';
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px; height: 22px;
+      border-radius: 7px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* ─── FAQ ─── */
+    .faq-grid { display: grid; gap: 10px; }
+    .faq-item {
+      background: var(--surface);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .faq-item summary {
+      padding: 18px 24px;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      list-style: none;
+      transition: background .15s;
+    }
+    .faq-item summary:hover { background: #fafafa; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::before {
+      content: 'Q';
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .faq-item summary::after {
+      content: '+';
+      margin-left: auto;
+      font-size: 20px;
+      color: var(--ink-muted);
+      transition: transform .2s;
+    }
+    .faq-item[open] summary::after {
+      content: '−';
+    }
+    .faq-answer {
+      padding: 0 24px 20px 64px;
+      font-size: 14px;
+      color: var(--ink-light);
+      line-height: 1.7;
+    }
+
+    /* ─── INFO NOTE ─── */
+    .info-note {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .info-note .label {
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .info-note .value {
+      color: var(--ink-muted);
+      font-size: 14px;
+    }
+    .info-dot {
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: #ccc;
+    }
+
+    /* ─── FOOTER BAR ─── */
+    .footer-bar {
+      position: sticky;
+      bottom: 0;
+      z-index: 100;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid #e6e4df;
+      padding: 12px 0;
+    }
+    .footer-inner {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-info { font-weight: 900; font-size: 14px; }
+    .footer-sub { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+    .footer-inner .btn {
+      color: var(--ink);
+      background: #f5f5f5;
+      border-color: #e0e0e0;
+      font-size: 14px;
+      padding: 10px 18px;
+    }
+    .footer-inner .btn.primary {
+      background: linear-gradient(135deg, var(--accent), #3b5cff);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    /* ─── APPLY FORM ─── */
+    .form-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .form-header {
+      background: linear-gradient(135deg, var(--accent), #3b5cff);
+      padding: 32px 32px 28px;
+      color: #fff;
+    }
+    .form-header h2 {
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .form-header p {
+      color: rgba(255,255,255,.7);
+      font-size: 14px;
+    }
+    .form-body {
+      padding: 32px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group:last-of-type {
+      margin-bottom: 28px;
+    }
+    .form-label {
+      display: block;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .form-label .req {
+      color: var(--coral);
+      margin-left: 2px;
+    }
+    .form-input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 12px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--ink);
+      background: #fafafa;
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+    .form-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+      background: #fff;
+    }
+    .form-input::placeholder {
+      color: #b0b0b8;
+    }
+    .form-select {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 12px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--ink);
+      background: #fafafa;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b6b78' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+      cursor: pointer;
+    }
+    .form-select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+      background-color: #fff;
+    }
+    .form-row {
+      display: grid;
+      gap: 14px;
+    }
+    @media (min-width: 640px) {
+      .form-row { grid-template-columns: 1fr 1fr; }
+    }
+    .form-submit {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 900;
+      font-family: inherit;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), #3b5cff);
+      box-shadow: 0 4px 20px rgba(26,60,224,.3);
+      cursor: pointer;
+      transition: all .2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(26,60,224,.4);
+    }
+    .form-submit:active {
+      transform: translateY(0);
+    }
+    .form-note {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .form-success.show {
+      display: block;
+      animation: fadeInUp .5s ease;
+    }
+    .form-success .check-icon {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: var(--green-soft);
+      color: var(--green);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 16px;
+    }
+    .form-success h3 {
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+    .form-success p {
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 600px) {
+      .hero { padding: 40px 0 36px; }
+      .section { padding: 36px 0; }
+      .cred-photo { width: 80px; height: 80px; font-size: 36px; }
+      .diag-header, .diag-body { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════ HERO ═══════ -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="badge">멘토즈테이블 · 구연근선생님의 학생부 컨설팅</div>
+      <h1>학종은 '열심히'가 아니라<br/><em>'증거'로 붙는다.</em></h1>
+      <p class="hero-sub">
+        학생부가 그럴듯해 보여도 대학 기준으로 정렬이 안 되면 불합격이 나온다.<br/>
+        멘토즈테이블은 학생부를 대학의 평가 프레임(학업·전공·인성·발전)으로 재정렬해
+        <b>합격 가능한 구조(증거의 흐름)</b>로 바꿔준다.
+      </p>
+      <div class="ctaRow">
+        <a class="btn primary" href="tel:010-7777-7292">📞 대면 상담 예약하기</a>
+        <a class="btn" href="sms:010-7777-7292">💬 문자 상담(010-7777-7292)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ TRUST STATS ═══════ -->
+  <div class="trust-bar reveal">
+    <div class="wrap">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-num">20+</div>
+          <div class="stat-label">입시 컨설팅 경력(년)</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">1,200+</div>
+          <div class="stat-label">누적 상담 학생 수</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">94%</div>
+          <div class="stat-label">목표 대학 합격률</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">대면 1:1 맞춤 상담</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- ═══════ 3-STEP PROCESS ═══════ -->
+    <section class="section reveal">
+      <div class="section-badge blue">● PROCESS</div>
+      <h2>학생부 컨설팅 3단계</h2>
+      <p class="section-desc">학생부를 '읽히게' 만드는 구조적 재설계</p>
+
+      <div class="process-grid">
+        <div class="process-card">
+          <div class="step-num">1</div>
+          <h3>진단 리포트</h3>
+          <p>강점/빈칸/리스크/우선순위를 대학 기준으로 정리</p>
+          <div class="tag-row">
+            <span class="tag">강점 TOP3</span>
+            <span class="tag">빈칸 TOP3</span>
+            <span class="tag">리스크 TOP3</span>
+          </div>
+        </div>
+        <div class="process-card">
+          <div class="step-num">2</div>
+          <h3>스토리라인 정렬</h3>
+          <p>과목선택–세특–창체를 한 문장 스토리로 묶어 "읽히게" 설계</p>
+          <div class="tag-row">
+            <span class="tag">한 문장 스토리</span>
+            <span class="tag">핵심 증거 3기둥</span>
+            <span class="tag">세특 소재표</span>
+          </div>
+        </div>
+        <div class="process-card">
+          <div class="step-num">3</div>
+          <h3>후속연구 설계</h3>
+          <p>다음 학기 기록이 "심화·검증·확장"으로 남도록 탐구를 설계</p>
+          <div class="tag-row">
+            <span class="tag">질문 2개+가설</span>
+            <span class="tag">변인/비교 설계</span>
+            <span class="tag">8주 로드맵</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ GRADE-SPECIFIC CONSULTING ═══════ -->
+    <section class="section reveal">
+      <div class="section-badge gold">● GRADE GUIDE</div>
+      <h2>학년별 컨설팅 안내</h2>
+      <p class="section-desc">각 학년의 상황에 맞는 맞춤형 전략을 제시합니다</p>
+
+      <div class="grade-tabs">
+        <button class="grade-tab active" onclick="switchGrade(0)">고1</button>
+        <button class="grade-tab" onclick="switchGrade(1)">고2</button>
+        <button class="grade-tab" onclick="switchGrade(2)">고3</button>
+      </div>
+
+      <!-- 고1 -->
+      <div class="grade-panel active" id="grade-0">
+        <div class="grade-headline">
+          <h3>고1 — 입학하면 생각보다 훨씬 빠르게 굴러갑니다</h3>
+          <p>고등학교 생활은 입학식 이후 천천히 시작되지 않습니다. 배정 발표 직후부터 이미 레이스는 시작됩니다.</p>
+        </div>
+        <div class="grade-body">
+          <div class="grade-columns">
+            <div>
+              <div class="grade-col-title"><span class="icon warn">⚠</span> 흔히 하는 실수</div>
+              <ol class="grade-mistakes">
+                <li>동아리 선택을 '아무거나'로 결정</li>
+                <li>교내 봉사활동 모집 시기 놓침</li>
+                <li>반장·임원 여부를 전략 없이 감정적으로 결정</li>
+                <li>"일단 학교 적응부터" 하다가 첫 내신 준비 시기 상실</li>
+              </ol>
+            </div>
+            <div>
+              <div class="grade-col-title"><span class="icon check">✓</span> 컨설팅 핵심 내용</div>
+              <ul class="grade-consulting">
+                <li><span class="gc-icon">🎯</span> 동아리: 진로·학생부 연결 가능성 중심의 선택</li>
+                <li><span class="gc-icon">📋</span> 봉사활동: 고1부터 누적 관리가 가능한 활동 선점</li>
+                <li><span class="gc-icon">🏅</span> 임원 활동: '지금 이 학생에게 필요한지' 판단</li>
+                <li><span class="gc-icon">📈</span> 첫 내신: 성적보다 '패턴'을 만드는 시험</li>
+              </ul>
+            </div>
+          </div>
+          <div class="grade-callout">
+            <p>3월 상담은 이미 늦습니다. 고교 배정이 끝나면, 2월에 방학부터 잡아야 합니다.</p>
+            <span class="highlight">➜ 2월 컨설팅은 '준비'가 아니라 '셋팅'입니다.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 고2 -->
+      <div class="grade-panel" id="grade-1">
+        <div class="grade-headline">
+          <h3>고2 — 가장 중요하고, 가장 어렵고, 가장 결정적인 시기</h3>
+          <p>고2는 입시에서 가장 과소평가되지만, 실제로는 가장 중요한 학년입니다.</p>
+        </div>
+        <div class="grade-body">
+          <div class="grade-columns">
+            <div>
+              <div class="grade-col-title"><span class="icon warn">⚠</span> 흔히 하는 실수</div>
+              <ol class="grade-mistakes">
+                <li>내신 난이도 상승</li>
+                <li>과목 수 증가</li>
+                <li>학생부 관리 난이도 급증</li>
+                <li>"이제 와서 올릴 수 있을까?" 라는 불안</li>
+              </ol>
+            </div>
+            <div>
+              <div class="grade-col-title"><span class="icon check">✓</span> 컨설팅 핵심 내용</div>
+              <ul class="grade-consulting">
+                <li><span class="gc-icon">🎯</span> 목표 대학 기준 현실적인 내신 목표선 설정</li>
+                <li><span class="gc-icon">🔄</span> 고1 학생부 분석 → 고2 학생부 방향성 재설계</li>
+                <li><span class="gc-icon">📈</span> 과목별 수행·세특 수준을 '합격권 밀도'로 끌어올리는 전략</li>
+                <li><span class="gc-icon">⏰</span> 내신 향상의 마지막이자 가장 큰 기회</li>
+              </ul>
+            </div>
+          </div>
+          <div class="grade-callout">
+            <p>고2는 내신 향상의 마지막이자 가장 큰 기회입니다. 고1 성적을 분석해 전략적으로 끌어올릴 수 있는 유일한 시기입니다.</p>
+            <span class="highlight">➜ 고2를 흘려보내면, 고3은 선택지가 아니라 버티는 시기가 됩니다.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 고3 -->
+      <div class="grade-panel" id="grade-2">
+        <div class="grade-headline">
+          <h3>고3 — 논술? 정시? 그렇게 단순하지 않습니다</h3>
+          <p>내신이 안 좋으니 논술? 모의고사 한두 번 잘 나와서 정시? 주변 말에 흔들리는 전략 선택은 가장 위험한 접근입니다.</p>
+        </div>
+        <div class="grade-body">
+          <div class="grade-columns">
+            <div>
+              <div class="grade-col-title"><span class="icon warn">⚠</span> 흔히 하는 실수</div>
+              <ol class="grade-mistakes">
+                <li>성적 하나만 보고 결정하는 위험</li>
+                <li>주변 말에 흔들리는 전략 선택</li>
+                <li>학생부 회복 가능성 점검 실패</li>
+                <li>전략학과 결정 타이밍 놓침</li>
+              </ol>
+            </div>
+            <div>
+              <div class="grade-col-title"><span class="icon check">✓</span> 컨설팅 핵심 내용</div>
+              <ul class="grade-consulting">
+                <li><span class="gc-icon">📊</span> 내신 흐름, 학생부 회복 가능성, 모의고사 안정도 종합 판단</li>
+                <li><span class="gc-icon">🎯</span> 학교·지역·환경 변수 고려한 맞춤 전략</li>
+                <li><span class="gc-icon">📈</span> 학생부 심폐소생의 마지막 가능성 점검</li>
+                <li><span class="gc-icon">⏰</span> 전략학과 결정 — 지금이 마지노선</li>
+              </ul>
+            </div>
+          </div>
+          <div class="grade-callout">
+            <p>고3은 선택을 미루는 시기가 아니라, 이제는 결정하지 않으면 늦는 시기입니다.</p>
+            <span class="highlight">➜ 고3은 결정하지 않으면 늦는 시기입니다.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ SELF-DIAGNOSIS ═══════ -->
+    <section class="section reveal">
+      <div class="diag-card">
+        <div class="diag-header">
+          <div class="section-badge" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);margin-bottom:12px;">● SELF-CHECK</div>
+          <h2>1분 자가진단</h2>
+          <p>10문항 중 3개 이상 '아니오'면 지금 점검이 필요하다.</p>
+        </div>
+        <div class="diag-body">
+          <ol class="diag-list">
+            <li>내 학생부 핵심 스토리를 한 문장으로 설명할 수 있나?</li>
+            <li>과목 선택이 전공적합성으로 읽히는 근거 3개를 말할 수 있나?</li>
+            <li>세특에 교과 개념 적용 + 분석/검증/한계가 반복적으로 남아 있나?</li>
+            <li>'조사함/알게 됨'이 아니라 질문→방법→결론→성찰 흐름이 보이나?</li>
+            <li>창체 활동에 이유(왜)·역할(내가 무엇을)·결과(무엇이 바뀜)가 있나?</li>
+            <li>독서가 목록이 아니라 세특/탐구로 전이(적용) 되었나?</li>
+            <li>탐구가 논문 요약이 아니라 내가 비교·분석한 자료가 있나?</li>
+            <li>학생부의 빈칸/불일치/리스크를 스스로 5개 이상 찾을 수 있나?</li>
+            <li>지원 대학별로 평가요소(무게중심)가 어떻게 다른지 알고 있나?</li>
+            <li>다음 학기 후속연구(심화·검증·확장) 계획이 구체적으로 있나?</li>
+          </ol>
+          <div class="diag-cta">
+            <p>3개 이상 '아니오'라면? 지금이 점검할 타이밍입니다.</p>
+            <a class="btn-page accent" href="#apply-section">📝 상담 신청하기</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ 5 DIFFERENTIATORS ═══════ -->
+    <section class="section reveal">
+      <div class="section-badge gold">● KEY INSIGHT</div>
+      <h2>학종에서 진짜 갈리는 5가지</h2>
+      <p class="section-desc">대학은 '활동량'이 아니라 '증거의 구조'를 본다.</p>
+
+      <div class="diff-grid">
+        <div class="diff-item">
+          <div class="diff-icon">🎯</div>
+          <div>
+            <h4>과목 선택의 설득력</h4>
+            <p>도전 vs 무리 vs 뜬금 — 선택에 전공 연결 근거가 있는가</p>
+          </div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-icon">🔬</div>
+          <div>
+            <h4>세특의 증거력</h4>
+            <p>개념—적용—검증(비교/데이터)의 흐름이 반복되는가</p>
+          </div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-icon">🧩</div>
+          <div>
+            <h4>스토리라인의 일관성</h4>
+            <p>교과—창체—탐구가 같은 방향으로 흐르는가</p>
+          </div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-icon">📈</div>
+          <div>
+            <h4>발전가능성</h4>
+            <p>시간축으로 심화/수정/확장이 보이는가</p>
+          </div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-icon">🛠️</div>
+          <div>
+            <h4>후속연구의 실행력</h4>
+            <p>다음 학기 기록이 실제로 남게 설계되어 있는가</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ FOLLOW-UP RESEARCH ═══════ -->
+    <section class="section reveal">
+      <div class="section-badge green">● DEEP DIVE</div>
+      <h2>3단계 후속연구 설계</h2>
+      <p class="section-desc">무엇을 어떻게 남기나 — 다음 학기의 구체적 실행 설계</p>
+
+      <div class="research-steps">
+        <div class="research-step">
+          <div class="rs-line"><div class="rs-dot">1</div><div class="rs-connector"></div></div>
+          <div class="rs-content">
+            <h4>핵심 질문 2개 확정</h4>
+            <p>교과 개념으로 답이 나오는 형태로 압축. 질문이 좋아야 기록이 남는다.</p>
+          </div>
+        </div>
+        <div class="research-step">
+          <div class="rs-line"><div class="rs-dot">2</div><div class="rs-connector"></div></div>
+          <div class="rs-content">
+            <h4>검증 구조 설계</h4>
+            <p>비교 기준(1개 이상) + 변인(1~2개) + 자료 출처 확정. 탐구에 뼈대를 세운다.</p>
+          </div>
+        </div>
+        <div class="research-step">
+          <div class="rs-line"><div class="rs-dot">3</div><div class="rs-connector"></div></div>
+          <div class="rs-content">
+            <h4>세특 소재화</h4>
+            <p>과목별 개념 3개 선정 → 연구 과정에 매칭(개념-적용 표). 세특이 자연스럽게 채워진다.</p>
+          </div>
+        </div>
+        <div class="research-step">
+          <div class="rs-line"><div class="rs-dot">4</div><div class="rs-connector"></div></div>
+          <div class="rs-content">
+            <h4>8주 실행 로드맵</h4>
+            <p>주제→자료→분석→한계/개선→다음 학기 연결. 실행 가능한 일정으로 구체화.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ TESTIMONIALS ═══════ -->
+    <section class="section reveal">
+      <div class="section-badge coral">● REVIEWS</div>
+      <h2>학부모·학생 후기</h2>
+      <p class="section-desc">실제 상담을 받은 분들의 이야기</p>
+
+      <div class="testimonials-grid">
+        <div class="testi-card">
+          <p class="testi-text">학생부에 활동은 많은데 왜 불합격인지 몰랐는데, 상담 후 '증거의 흐름'이 없었다는 걸 처음 알았어요. 스토리라인 정렬 후 면접관 질문까지 달라졌습니다.</p>
+          <div class="testi-meta">
+            <div class="testi-avatar">P</div>
+            <div class="testi-info">
+              <strong>고3 학부모 P님</strong>
+              <span>2024 수시 상담</span>
+            </div>
+          </div>
+          <div class="testi-result">의학 계열 최초합 →</div>
+        </div>
+        <div class="testi-card">
+          <p class="testi-text">세특이 '나열형'이라는 진단을 받고 2단계 정렬을 했더니, 같은 활동인데 학생부가 완전히 다르게 읽혔어요. 진작 받을 걸 후회했습니다.</p>
+          <div class="testi-meta">
+            <div class="testi-avatar">K</div>
+            <div class="testi-info">
+              <strong>고2 학생 K</strong>
+              <span>2024 정기 상담</span>
+            </div>
+          </div>
+          <div class="testi-result">세특 재구성 → 탐구 연계 완성</div>
+        </div>
+        <div class="testi-card">
+          <p class="testi-text">후속연구 설계가 가장 좋았어요. 막연히 '뭘 해야 하지'에서 8주 로드맵으로 구체적 실행 계획이 나오니 아이도 자신감이 붙더라고요.</p>
+          <div class="testi-meta">
+            <div class="testi-avatar">L</div>
+            <div class="testi-info">
+              <strong>고1 학부모 L님</strong>
+              <span>2025 조기 상담</span>
+            </div>
+          </div>
+          <div class="testi-result">3단계 후속연구 설계 진행</div>
+        </div>
+        <div class="testi-card">
+          <p class="testi-text">다른 컨설팅은 '이거 해라' 식이었는데, 여기는 왜 이 구조가 필요한지를 설명해줘서 스스로 판단할 수 있게 됐어요. 사고력이 진짜 늘었습니다.</p>
+          <div class="testi-meta">
+            <div class="testi-avatar">J</div>
+            <div class="testi-info">
+              <strong>고2 학생 J</strong>
+              <span>2024 정기 상담</span>
+            </div>
+          </div>
+          <div class="testi-result">학업역량 A등급 → 서울 상위권 합격</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ CREDENTIALS ═══════ -->
+    <section class="section reveal">
+      <div class="section-badge blue">● ABOUT</div>
+      <h2>컨설턴트 소개</h2>
+
+      <div class="cred-card">
+        <div class="cred-photo">👨‍🏫</div>
+        <div class="cred-info">
+          <h3>구연근 선생님</h3>
+          <div class="role">멘토즈테이블 대표 컨설턴트</div>
+          <div class="cred-list">
+            <div class="cred-item">입시 컨설팅 20년+ 경력</div>
+            <div class="cred-item">의학·서울대 계열 합격 다수 배출</div>
+            <div class="cred-item">학생부종합전형 평가 프레임 전문</div>
+            <div class="cred-item">교육과정·대입제도 변화 연구</div>
+            <div class="cred-item">학생부 기록 전략 및 세특 설계 특화</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ FAQ ═══════ -->
+    <section class="section reveal">
+      <div class="section-badge gold">● FAQ</div>
+      <h2>자주 묻는 질문</h2>
+      <p class="section-desc">상담 전 궁금한 점을 확인하세요.</p>
+
+      <div class="faq-grid">
+        <details class="faq-item" open>
+          <summary>내신이 좋아도 학종에서 떨어질 수 있어?</summary>
+          <p class="faq-answer">가능하다. 평균등급이 괜찮아도 과목선택이 뜬금이거나 세특이 나열형이면 "증거"가 약해진다. 대학은 등급뿐 아니라 학업의 깊이와 방향성을 함께 본다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>세특이 왜 그렇게 중요해?</summary>
+          <p class="faq-answer">학생부에서 학업역량이 가장 선명하게 드러나는 구간이 세특이다. 개념을 어떻게 적용·분석했는지가 남으며, 여기서 '깊이'가 결정된다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>전공적합성은 전공 책 많이 읽으면 되는 거야?</summary>
+          <p class="faq-answer">아니다. 독서는 목록이 아니라 세특/탐구로 전이될 때 힘이 생긴다. 읽은 책이 실제 탐구 활동이나 세특 내용으로 연결되어야 의미가 있다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>탐구는 결과가 좋아야만 의미 있어?</summary>
+          <p class="faq-answer">아니다. 좋은 탐구는 결과보다 설계(질문·방법·비교·자료)가 탄탄하고 한계와 개선이 정리돼 있다. 과정의 질이 평가의 핵심이다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>3단계 후속연구 설계는 어떤 학생에게 특히 필요해?</summary>
+          <p class="faq-answer">학생부가 '활동은 많은데 깊이가 약한 경우', '세특이 나열형인 경우', '다음 학기 무엇을 남길지 막막한 경우'에 가장 효과가 크다.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ═══════ CONSULTATION FORM ═══════ -->
+    <section class="section reveal" id="apply-section">
+      <div class="section-badge coral">● APPLY</div>
+      <h2>상담 신청</h2>
+      <p class="section-desc">아래 정보를 입력하시면 문자로 바로 상담 신청이 전송됩니다.</p>
+
+      <div class="form-card">
+        <div class="form-header">
+          <h2>📝 상담 신청서</h2>
+          <p>입력하신 정보는 문자 메시지로 전송됩니다.</p>
+        </div>
+        <div class="form-body" id="formBody">
+          <div id="formFields">
+            <div class="form-group">
+              <label class="form-label">자녀 이름 <span class="req">*</span></label>
+              <input type="text" class="form-input" id="childName" placeholder="예) 홍길동" required />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">자녀 학교 <span class="req">*</span></label>
+                <input type="text" class="form-input" id="childSchool" placeholder="예) OO고등학교" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">자녀 학년 <span class="req">*</span></label>
+                <select class="form-select" id="childGrade" required>
+                  <option value="" disabled selected>학년 선택</option>
+                  <option value="고1">고1 (예비 고1 포함)</option>
+                  <option value="고2">고2</option>
+                  <option value="고3">고3</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">추가 문의사항 <span style="color:var(--ink-muted);font-weight:500;">(선택)</span></label>
+              <input type="text" class="form-input" id="extraMsg" placeholder="예) 의학 계열 희망, 세특 점검 요청 등" />
+            </div>
+            <button class="form-submit" onclick="submitForm()">
+              💬 문자로 상담 신청하기
+            </button>
+            <p class="form-note">
+              버튼을 누르면 문자 앱이 열리며, 입력하신 내용이 자동으로 채워집니다.<br/>
+              전송 버튼만 누르시면 신청이 완료됩니다.
+            </p>
+          </div>
+          <div class="form-success" id="formSuccess">
+            <div class="check-icon">✓</div>
+            <h3>문자 앱이 열렸습니다!</h3>
+            <p>문자 앱에서 전송 버튼을 눌러주시면<br/>상담 신청이 완료됩니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ BOTTOM INFO ═══════ -->
+    <section class="section reveal" style="padding-bottom:100px;">
+      <div class="info-note">
+        <span class="label">대상</span><span class="value">고1 ~ 고3</span>
+        <span class="info-dot"></span>
+        <span class="label">방식</span><span class="value">대면 1:1</span>
+        <span class="info-dot"></span>
+        <span class="label">문의/예약</span>
+        <a href="tel:010-7777-7292" style="color:var(--accent);font-weight:800;font-size:14px;">010-7777-7292</a>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ═══════ STICKY FOOTER ═══════ -->
+  <div class="footer-bar">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="footer-info">대상: 고1~고3 · 방식: 대면</div>
+        <div class="footer-sub">문의/예약: 010-7777-7292</div>
+      </div>
+      <div class="ctaRow" style="margin:0;">
+        <a class="btn primary" href="tel:010-7777-7292">전화로 예약</a>
+        <a class="btn" href="sms:010-7777-7292">문자로 문의</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Form submission → SMS
+    function submitForm() {
+      const name = document.getElementById('childName').value.trim();
+      const school = document.getElementById('childSchool').value.trim();
+      const grade = document.getElementById('childGrade').value;
+      const extra = document.getElementById('extraMsg').value.trim();
+
+      if (!name) { alert('자녀 이름을 입력해주세요.'); document.getElementById('childName').focus(); return; }
+      if (!school) { alert('자녀 학교를 입력해주세요.'); document.getElementById('childSchool').focus(); return; }
+      if (!grade) { alert('자녀 학년을 선택해주세요.'); document.getElementById('childGrade').focus(); return; }
+
+      let body = `[멘토즈테이블 상담신청]\n자녀 이름: ${name}\n학교: ${school}\n학년: ${grade}`;
+      if (extra) body += `\n문의사항: ${extra}`;
+      body += `\n\n상담문의드립니다.`;
+
+      const encoded = encodeURIComponent(body);
+      const smsUrl = `sms:010-7777-7292?&body=${encoded}`;
+
+      // Show success state
+      document.getElementById('formFields').style.display = 'none';
+      document.getElementById('formSuccess').classList.add('show');
+
+      // Open SMS
+      window.location.href = smsUrl;
+
+      // Reset after 5s
+      setTimeout(() => {
+        document.getElementById('formFields').style.display = 'block';
+        document.getElementById('formSuccess').classList.remove('show');
+      }, 5000);
+    }
+
+    // Grade tab switching
+    function switchGrade(idx) {
+      document.querySelectorAll('.grade-tab').forEach((t, i) => {
+        t.classList.toggle('active', i === idx);
+      });
+      document.querySelectorAll('.grade-panel').forEach((p, i) => {
+        p.classList.toggle('active', i === idx);
+      });
+    }
+
+    // Scroll-triggered reveal animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
